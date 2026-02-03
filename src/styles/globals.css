@@ -1,26 +1,19 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Pode adicionar um fundo cinza global se quiser */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-gray-100;
 }
+
+/* Estilos para o conteúdo gerado pelo Rich Editor */
+.post-content h1 { @apply text-2xl font-bold mb-2 mt-4; }
+.post-content h2 { @apply text-xl font-bold mb-2 mt-4; }
+.post-content p { @apply mb-4; }
+.post-content ul { @apply list-disc list-inside mb-4; }
+.post-content ol { @apply list-decimal list-inside mb-4; }
+.post-content strong { @apply font-bold; }
+.post-content em { @apply italic; }
+.post-content blockquote { @apply border-l-4 border-gray-300 pl-4 italic my-4 text-gray-600; }
+.post-content pre { @apply bg-gray-900 text-white p-4 rounded mb-4 overflow-x-auto font-mono text-sm; }
+.post-content img { @apply max-w-full h-auto rounded-lg my-4 mx-auto; }
+.post-content a { @apply text-blue-600 underline; }
